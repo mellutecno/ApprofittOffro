@@ -2,156 +2,93 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ApprofittOffro - Regolamento Community</title>
-  <link rel="icon" href="/static/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/static/img/favicon-512.png">
-  <style>
-    :root {
-      --bg-1: #02040d;
-      --bg-2: #071229;
-      --bg-3: #0a1d3e;
-      --text: #ffffff;
-      --text-soft: #dbe8ff;
-      --text-muted: #b7c8ee;
-      --violet: #8b6cff;
-      --line: rgba(145, 185, 255, 0.42);
-      --card-gradient: linear-gradient(180deg, rgba(10, 20, 48, 0.99) 0%, rgba(17, 39, 86, 0.99) 100%);
-      --shadow-heavy: 0 32px 78px rgba(0, 0, 0, 0.62);
-    }
-    * { box-sizing: border-box; }
-    html { background: var(--bg-1); }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Outfit", "Segoe UI", Arial, sans-serif;
-      color: var(--text-soft);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(139, 108, 255, 0.3), transparent 0 22%),
-        radial-gradient(circle at 88% 16%, rgba(73, 86, 255, 0.22), transparent 0 24%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
-      line-height: 1.68;
-    }
-    a { color: #ffffff; font-weight: 900; text-decoration: none; border-bottom: 2px solid rgba(139, 108, 255, 0.72); }
-    .page { width: min(980px, calc(100% - 26px)); margin: 0 auto; padding: 22px 0 54px; }
-    .top-logo-card, .rules-card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--card-gradient);
-      box-shadow: var(--shadow-heavy);
-    }
-    .top-logo-card::after, .rules-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 30%);
-      pointer-events: none;
-    }
-    .top-logo-card {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 104px;
-      margin-bottom: 18px;
-      padding: 18px 22px;
-      border-radius: 30px;
-    }
-    .top-logo-card img {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: min(100%, 720px);
-      height: auto;
-      margin: 0 auto;
-      filter: saturate(1.08) contrast(1.06) brightness(1.02);
-    }
-    .rules-card { padding: clamp(24px, 4vw, 42px); border-radius: 30px; }
-    .rules-card > * { position: relative; z-index: 1; }
-    .mini-label {
-      display: inline-flex;
-      margin-bottom: 16px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(139, 108, 255, 0.24);
-      border: 1px solid rgba(145, 191, 255, 0.36);
-      color: #eef4ff;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    h1, h2 { color: var(--text); margin-top: 0; }
-    h1 { margin-bottom: 10px; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 0.96; }
-    h2 { margin: 30px 0 8px; font-size: clamp(1.18rem, 2.2vw, 1.5rem); line-height: 1.18; }
-    p, li { color: var(--text-muted); margin: 0; }
-    .intro { max-width: 72ch; color: var(--text-soft); font-size: 1.05rem; font-weight: 650; }
-    .meta {
-      display: inline-flex;
-      margin-bottom: 20px;
-      padding: 9px 13px;
-      border-radius: 999px;
-      background: rgba(5, 13, 35, 0.42);
-      border: 1px solid rgba(145, 185, 255, 0.42);
-      color: #e3edff;
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-    ul { display: grid; gap: 8px; padding-left: 22px; }
-    @media (max-width: 780px) {
-      .page { width: min(100% - 18px, 980px); padding-top: 16px; }
-      .top-logo-card, .rules-card { border-radius: 26px; }
-      .top-logo-card { min-height: 94px; padding: 14px 18px; }
-      .top-logo-card img { width: min(100%, 390px); }
-    }
-  </style>
+  <meta name="theme-color" content="#1B1124">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/sito/img/icona-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/sito/img/icona-192.png">
+  <link rel="apple-touch-icon" href="/static/sito/img/icona-180.png">
+  <link rel="preload" href="/static/sito/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/sito/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/sito/documento.css">
 </head>
-<body>
-  <main class="page">
-    <section class="top-logo-card" aria-label="ApprofittOffro">
-      <img src="/static/img/wordmark-web.png" alt="ApprofittOffro">
-    </section>
+<body class="documento-regole">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-    <section class="rules-card">
-      <div class="mini-label">Community</div>
-      <h1>Regolamento Community</h1>
-      <p class="meta">Ultimo aggiornamento: 5 maggio 2026</p>
-      <p class="intro">
-        ApprofittOffro funziona bene solo se le persone si incontrano in modo chiaro,
-        rispettoso e sicuro. Queste regole valgono per profili, bio, foto, eventi,
-        chat, recensioni e segnalazioni.
-      </p>
+  <header class="testata">
+    <div class="contenitore">
+      <a class="marchio" href="/" aria-label="ApprofittOffro, pagina iniziale">
+        <svg class="marchio-segno" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M53.3 69.8 L44.2 95 L22 89 L25.5 69.8Z" fill="#FF6A2B"/><path d="M94.5 69.8 L98 89 L75.8 95 L66.7 69.8Z" fill="#FF6A2B"/><path d="M29.5 47.5 L58.5 55.3 L44.2 95 L22 89Z" fill="none" stroke="#FFF4EA" stroke-width="5.5" stroke-linejoin="round"/><path d="M61.5 55.3 L90.5 47.5 L98 89 L75.8 95Z" fill="none" stroke="#FFF4EA" stroke-width="5.5" stroke-linejoin="round"/><polygon points="60,23.5 61.8,31.7 70,33.5 61.8,35.4 60,43.5 58.2,35.4 50,33.5 58.2,31.7" fill="#FFE04A"/></svg>
+        <span class="marchio-nome" aria-hidden="true">approfitt<b>o</b>ffro</span>
+      </a>
+    </div>
+  </header>
 
-      <h2>1. Profili reali</h2>
-      <ul>
-        <li>Usa dati realistici e foto coerenti con la tua identita.</li>
-        <li>Non usare immagini rubate, profili falsi o contenuti ingannevoli.</li>
-        <li>Bio e foto possono essere controllate con moderazione AI e revisione admin.</li>
-      </ul>
+  <main id="contenuto">
+    <div class="contenitore">
+      <article class="documento">
+        <h1>Regolamento Community</h1>
+        <p class="documento-dati"><span class="documento-tipo">Community</span> <span>Ultimo aggiornamento: 5 maggio 2026</span></p>
+        <p class="intro">
+          ApprofittOffro funziona bene solo se le persone si incontrano in modo chiaro,
+          rispettoso e sicuro. Queste regole valgono per profili, bio, foto, eventi,
+          chat, recensioni e segnalazioni.
+        </p>
 
-      <h2>2. Rispetto nelle chat e negli eventi</h2>
-      <ul>
-        <li>Niente insulti, minacce, molestie, pressioni o messaggi indesiderati.</li>
-        <li>Non condividere dati privati di altre persone senza consenso.</li>
-        <li>Usa blocco e segnalazione se una conversazione non e sicura.</li>
-      </ul>
+        <h2>1. Profili reali</h2>
+        <ul>
+          <li>Usa dati realistici e foto coerenti con la tua identita.</li>
+          <li>Non usare immagini rubate, profili falsi o contenuti ingannevoli.</li>
+          <li>Bio e foto possono essere controllate con moderazione AI e revisione admin.</li>
+        </ul>
 
-      <h2>3. Contenuti vietati</h2>
-      <ul>
-        <li>Contenuti sessualmente espliciti, nudita non appropriata o richieste sessuali.</li>
-        <li>Armi, droghe, attivita illegali, spam, truffe o richieste economiche sospette.</li>
-        <li>Discriminazione, odio, violenza o contenuti che mettono a rischio gli utenti.</li>
-      </ul>
+        <h2>2. Rispetto nelle chat e negli eventi</h2>
+        <ul>
+          <li>Niente insulti, minacce, molestie, pressioni o messaggi indesiderati.</li>
+          <li>Non condividere dati privati di altre persone senza consenso.</li>
+          <li>Usa blocco e segnalazione se una conversazione non e sicura.</li>
+        </ul>
 
-      <h2>4. Moderazione</h2>
-      <p>Se un contenuto supera le soglie di rischio o viene segnalato, l'utente puo essere nascosto temporaneamente, messo in review, bloccato o rimosso. L'amministratore puo intervenire anche su chat ed eventi.</p>
+        <h2>3. Contenuti vietati</h2>
+        <ul>
+          <li>Contenuti sessualmente espliciti, nudita non appropriata o richieste sessuali.</li>
+          <li>Armi, droghe, attivita illegali, spam, truffe o richieste economiche sospette.</li>
+          <li>Discriminazione, odio, violenza o contenuti che mettono a rischio gli utenti.</li>
+        </ul>
 
-      <h2>5. Segnalazioni</h2>
-      <p>Le segnalazioni devono essere sincere e spiegare il problema. Le segnalazioni bug utili possono ricevere ApprofittOffro Points dopo validazione admin; le segnalazioni contenuto servono invece alla sicurezza della community.</p>
+        <h2>4. Moderazione</h2>
+        <p>Se un contenuto supera le soglie di rischio o viene segnalato, l'utente puo essere nascosto temporaneamente, messo in review, bloccato o rimosso. L'amministratore puo intervenire anche su chat ed eventi.</p>
 
-      <h2>6. Documenti collegati</h2>
-      <p>Leggi anche i <a href="/static/terms_and_conditions.html">Termini e Condizioni</a> e l'<a href="/static/privacy_policy.html">Informativa privacy</a>.</p>
-    </section>
+        <h2>5. Segnalazioni</h2>
+        <p>Le segnalazioni devono essere sincere e spiegare il problema. Le segnalazioni bug utili possono ricevere ApprofittOffro Points dopo validazione admin; le segnalazioni contenuto servono invece alla sicurezza della community.</p>
+
+        <h2>6. Documenti collegati</h2>
+        <p>Leggi anche i <a href="/static/terms_and_conditions.html">Termini e Condizioni</a> e l'<a href="/static/privacy_policy.html">Informativa privacy</a>.</p>
+      </article>
+    </div>
   </main>
+
+  <footer class="piede">
+    <div class="contenitore piede-griglia">
+      <div>
+        <a class="marchio" href="/" aria-label="ApprofittOffro, pagina iniziale">
+          <svg class="marchio-segno" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M53.3 69.8 L44.2 95 L22 89 L25.5 69.8Z" fill="#FF6A2B"/><path d="M94.5 69.8 L98 89 L75.8 95 L66.7 69.8Z" fill="#FF6A2B"/><path d="M29.5 47.5 L58.5 55.3 L44.2 95 L22 89Z" fill="none" stroke="#FFF4EA" stroke-width="5.5" stroke-linejoin="round"/><path d="M61.5 55.3 L90.5 47.5 L98 89 L75.8 95Z" fill="none" stroke="#FFF4EA" stroke-width="5.5" stroke-linejoin="round"/><polygon points="60,23.5 61.8,31.7 70,33.5 61.8,35.4 60,43.5 58.2,35.4 50,33.5 58.2,31.7" fill="#FFE04A"/></svg>
+          <span class="marchio-nome" aria-hidden="true">approfitt<b>o</b>ffro</span>
+        </a>
+        <p class="piede-motto">Tu offri, io approfitto. Aperitivi, colazioni, pranzi e cene con persone nuove.</p>
+      </div>
+      <nav class="piede-link" aria-label="Informazioni">
+        <a href="https://approfittoffro-assistenza.netlify.app" rel="noopener">Assistenza</a>
+        <a href="/static/privacy_policy.html">Privacy</a>
+        <a href="/static/terms_and_conditions.html">Termini e condizioni</a>
+        <a href="/static/community_rules.html" aria-current="page">Regole della community</a>
+        <a href="mailto:approfittoffro@gmail.com">approfittoffro@gmail.com</a>
+      </nav>
+    </div>
+    <div class="contenitore piede-fondo">
+      <p>© ApprofittOffro · App riservata ai maggiorenni</p>
+    </div>
+  </footer>
 </body>
 </html>
