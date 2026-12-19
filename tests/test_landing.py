@@ -42,3 +42,14 @@ def test_landing_structured_data_lists_both_stores(anon_client):
     assert mobile_app["installUrl"] == [APP_STORE, GOOGLE_PLAY]
     assert "iOS" in mobile_app["operatingSystem"]
     assert "Android" in mobile_app["operatingSystem"]
+
+
+def test_landing_static_files_exist(anon_client):
+    html = _landing_html(anon_client)
+    paths = sorted(set(re.findall(r"/static/sito/[\w./-]+", html)))
+    assert paths
+
+    for path in paths:
+        res = anon_client.get(path)
+        assert res.status_code == 200, path
+        res.close()
