@@ -1,0 +1,194 @@
+/* Pagine dei documenti (privacy, termini, regole della community) e del
+   recupero password: stessi colori e font dell'app e della pagina principale. */
+
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/bricolage-grotesque-800.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/bricolage-grotesque-700.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/figtree-700.woff2") format("woff2"); }
+
+/* Colori e font dell'app (mobile_app/lib/core/theme/app_theme.dart). */
+:root {
+    --notte: #1B1124;
+    --velluto: #2A1C36;
+    --bordo: #4A3A5A;
+    --spritz: #FF6A2B;
+    --spritz-chiaro: #FF8150;
+    --lampone: #FF4D8D;
+    --limone: #FFE04A;
+    --menta: #3DDC97;
+    --lilla: #B79CFF;
+    --panna: #FFF4EA;
+    --lavanda-chiara: #D9CCE3;
+    --lavanda: #A898B6;
+    --ombra: 0 18px 40px rgba(0, 0, 0, 0.42);
+    --font-titoli: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    --font-testo: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Colore di ogni documento: puntini degli elenchi e sottolineature. */
+    --colore: var(--lampone);
+}
+.documento-privacy { --colore: var(--menta); }
+.documento-termini { --colore: var(--limone); }
+.documento-regole { --colore: var(--lilla); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(640px 420px at 88% 0, rgba(255, 106, 43, 0.09), transparent 70%) no-repeat, var(--notte);
+    color: var(--panna);
+    font: 400 1.0625rem/1.65 var(--font-testo);
+    -webkit-font-smoothing: antialiased;
+}
+main { flex: 1 0 auto; }
+a { color: inherit; }
+h1, h2 { margin: 0; font-family: var(--font-titoli); text-wrap: balance; }
+p, ul { margin: 0; }
+:focus-visible { outline: 3px solid var(--limone); outline-offset: 3px; }
+
+.contenitore { width: min(100% - 32px, 760px); margin-inline: auto; }
+.contenitore-stretto { width: min(100% - 32px, 540px); }
+
+.salta {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--panna);
+    color: var(--notte);
+    font-weight: 700;
+    text-decoration: none;
+}
+.salta:focus { top: 12px; }
+
+/* Testata */
+.testata { padding-block: 18px; }
+.marchio { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; text-decoration: none; }
+.marchio svg { flex: none; width: 44px; height: 44px; }
+.marchio-nome { font: 800 1.6rem/1 var(--font-titoli); letter-spacing: -0.01em; color: var(--panna); }
+.marchio-nome b { color: var(--spritz); font-weight: 800; }
+
+/* Documento */
+.documento {
+    margin-block: 8px clamp(40px, 7vw, 72px);
+    padding: clamp(24px, 5vw, 52px);
+    border: 1px solid var(--bordo);
+    border-radius: 28px;
+    background: var(--velluto);
+    box-shadow: var(--ombra);
+}
+.documento h1 { font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.3rem); line-height: 1.04; letter-spacing: -0.025em; }
+.documento .documento-dati { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.documento-dati span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border: 1px solid var(--bordo);
+    border-radius: 999px;
+    color: var(--lavanda-chiara);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.documento-dati .documento-tipo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--colore); }
+.documento h2 { margin-top: 40px; font-weight: 700; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.01em; }
+.documento p, .documento li { color: var(--lavanda-chiara); text-wrap: pretty; }
+/* Righe di testo sotto gli 80 caratteri, più facili da leggere. */
+.documento p, .documento ul { max-width: 36rem; }
+.documento * + p, .documento * + ul { margin-top: 12px; }
+.documento .intro { margin-top: 24px; color: var(--panna); font-size: 1.15rem; }
+.documento ul { display: grid; gap: 10px; padding: 0; list-style: none; }
+.documento li { position: relative; padding-left: 22px; }
+.documento li::before { content: ""; position: absolute; left: 3px; top: 0.66em; width: 8px; height: 8px; border-radius: 50%; background: var(--colore); }
+/* I pulsanti hanno colori loro: qui solo i link nel testo. */
+.documento a:not(.pulsante) {
+    color: var(--panna);
+    font-weight: 600;
+    text-decoration-color: var(--colore);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.documento a:not(.pulsante):hover { text-decoration-thickness: 3px; }
+
+/* Recupero password: modulo direttamente sullo sfondo, senza riquadro,
+   così gli avvisi non diventano un riquadro dentro un riquadro. */
+.documento-breve { padding: 0; border: 0; background: none; box-shadow: none; }
+.documento-breve h1 { font-size: clamp(2rem, 6vw, 2.6rem); }
+.messaggio {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--bordo);
+    border-radius: 14px;
+    color: var(--panna);
+    font-weight: 600;
+}
+.messaggio-errore { border-color: rgba(255, 77, 141, 0.55); background: rgba(255, 77, 141, 0.12); }
+.messaggio-ok { border-color: rgba(61, 220, 151, 0.55); background: rgba(61, 220, 151, 0.12); }
+.modulo { display: grid; gap: 16px; margin-top: 22px; }
+.modulo label { display: grid; gap: 8px; color: var(--panna); font-weight: 600; }
+.modulo input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--lavanda);
+    border-radius: 14px;
+    background: var(--velluto);
+    color: var(--panna);
+    font: inherit;
+}
+.modulo input:focus-visible { outline-offset: 2px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.pulsante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--spritz);
+    color: var(--notte);
+    font: 700 1rem/1.2 var(--font-testo);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.pulsante:hover { background: var(--spritz-chiaro); }
+.pulsante-chiaro { background: var(--panna); }
+.pulsante-chiaro:hover { background: #FFFFFF; }
+
+/* Piede */
+.piede { padding: 36px 0 32px; border-top: 1px solid var(--bordo); color: var(--lavanda); font-size: 0.95rem; }
+.piede-griglia { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+.piede .marchio svg { width: 36px; height: 36px; }
+.piede .marchio-nome { font-size: 1.3rem; }
+.piede-motto { max-width: 34ch; margin-top: 12px; }
+.piede-link { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 22px; max-width: 420px; }
+.piede-link a { padding: 10px 0; color: var(--lavanda-chiara); text-decoration: none; }
+.piede-link a:hover { color: var(--panna); text-decoration: underline; }
+.piede-link a[aria-current="page"] { color: var(--panna); text-decoration: underline; text-decoration-color: var(--colore); text-underline-offset: 3px; }
+.piede-fondo { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--bordo); font-size: 0.88rem; }
+
+@media (max-width: 520px) {
+    .marchio-nome { font-size: 1.35rem; }
+    .marchio svg { width: 38px; height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pulsante { transition: none; }
+}
+
+@media print {
+    body { display: block; background: #FFFFFF; color: #000000; }
+    .salta, .testata, .piede { display: none; }
+    .documento { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    .documento h1, .documento h2, .documento p, .documento li, .documento .intro, .documento a, .documento-dati span { color: #000000; }
+    .documento-dati span { border-color: #999999; }
+}
