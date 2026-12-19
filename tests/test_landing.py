@@ -44,6 +44,32 @@ def test_landing_structured_data_lists_both_stores(anon_client):
     assert "Android" in mobile_app["operatingSystem"]
 
 
+def test_email_verification_message_is_shown_on_landing(anon_client, make_user):
+    make_user(verificato=False, verification_token="token-di-prova")
+
+    res = anon_client.get("/verify/token-di-prova", follow_redirects=True)
+    html = res.get_data(as_text=True)
+
+    assert res.status_code == 200
+    assert "Email verificata con successo! Ora puoi accedere." in html
+    assert APP_STORE in html
+    assert GOOGLE_PLAY in html
+
+
+def test_invalid_verification_link_is_explained_on_landing(anon_client):
+    res = anon_client.get("/verify/link-che-non-esiste", follow_redirects=True)
+
+    assert res.status_code == 200
+    assert "Link di verifica non valido o già utilizzato." in res.get_data(as_text=True)
+
+
+def test_old_web_pages_do_not_ask_to_log_in_on_landing(anon_client):
+    res = anon_client.get("/people", follow_redirects=True)
+
+    assert res.status_code == 200
+    assert "Devi effettuare il login" not in res.get_data(as_text=True)
+
+
 def test_landing_static_files_exist(anon_client):
     html = _landing_html(anon_client)
     paths = sorted(set(re.findall(r"/static/sito/[\w./-]+", html)))

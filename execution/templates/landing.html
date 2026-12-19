@@ -190,6 +190,19 @@
         }
         .pulsante-testata:hover { background: var(--spritz-chiaro); transform: translateY(-1px); }
 
+        /* Avvisi del server, per esempio dopo la conferma dell'email */
+        .avvisi { display: grid; gap: 10px; margin-top: 8px; }
+        .avviso {
+            padding: 14px 18px;
+            border: 1px solid var(--bordo);
+            border-radius: 14px;
+            background: var(--velluto);
+            color: var(--panna);
+            font-weight: 600;
+        }
+        .avviso-success { border-color: rgba(61, 220, 151, 0.55); background: rgba(61, 220, 151, 0.12); }
+        .avviso-error { border-color: rgba(255, 77, 141, 0.55); background: rgba(255, 77, 141, 0.12); }
+
         /* Apertura */
         .hero {
             overflow-x: clip;
@@ -466,6 +479,17 @@
     </header>
 
     <main id="contenuto">
+        {#- Solo gli esiti della conferma email: il sito non ha più un login web, quindi
+            l'avviso «Devi effettuare il login» delle vecchie pagine non va mostrato. #}
+        {%- with messaggi = get_flashed_messages(with_categories=true, category_filter=["success", "error"]) %}
+        {%- if messaggi %}
+        <div class="contenitore avvisi" role="status">
+            {%- for categoria, messaggio in messaggi %}
+            <p class="avviso avviso-{{ categoria }}">{{ messaggio }}</p>
+            {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- endwith %}
         <section class="hero" aria-labelledby="titolo">
             <div class="contenitore hero-griglia">
                 <div class="hero-testo">
