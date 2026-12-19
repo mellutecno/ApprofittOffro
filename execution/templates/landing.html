@@ -1,10 +1,46 @@
+{%- set url_app_store = app_store_url or 'https://apps.apple.com/it/app/approfittoffro/id6833612760' -%}
+{%- set url_play = play_store_url or 'https://play.google.com/store/apps/details?id=com.mellutecno.approfittoffro' -%}
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ApprofittOffro trasforma colazioni, aperitivi, pranzi e cene in occasioni reali: chat dedicata, moderazione AI, centro notifiche, guida aggiornata dal backend, badge Premium, Radar Premium, locali preferiti, prenotazioni last minute Premium, reminder, mappe e impostazioni complete.">
-    <title>ApprofittOffro</title>
+    <meta name="description" content="ApprofittOffro è gratis su iPhone (App Store) e su Android (Google Play): offri un posto a tavola o approfittane. Aperitivi, colazioni, pranzi e cene con persone nuove, nei locali della tua città.">
+    <title>ApprofittOffro: aperitivi e cene con persone nuove · App per iPhone e Android</title>
+    <link rel="canonical" href="https://approfittoffro.it/">
+    <meta name="apple-itunes-app" content="app-id=6833612760">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="ApprofittOffro">
+    <meta property="og:url" content="https://approfittoffro.it/">
+    <meta property="og:title" content="ApprofittOffro: tu offri, io approfitto">
+    <meta property="og:description" content="Aperitivi, colazioni, pranzi e cene con persone nuove, nei locali della tua città. Gratis su App Store e Google Play.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "ApprofittOffro",
+                "url": "https://approfittoffro.it/",
+                "inLanguage": "it-IT"
+            },
+            {
+                "@type": "MobileApplication",
+                "name": "ApprofittOffro",
+                "url": "https://approfittoffro.it/",
+                "description": "App gratuita per iPhone e Android: chi offre crea un evento in un locale vero (colazione, aperitivo, pranzo o cena) e chi approfitta trova gli eventi vicini e chiede un posto.",
+                "operatingSystem": "iOS 15 o successivo, Android",
+                "applicationCategory": "SocialNetworkingApplication",
+                "inLanguage": "it",
+                "countriesSupported": "IT",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+                "installUrl": [{{ url_app_store|tojson }}, {{ url_play|tojson }}],
+                "sameAs": [{{ url_app_store|tojson }}, {{ url_play|tojson }}]
+            }
+        ]
+    }
+    </script>
     <meta name="theme-color" content="#0f1422">
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon-512.png') }}">
@@ -683,6 +719,16 @@
             color: #b9a4ff;
         }
 
+        .sticky-cta-links {
+            display: flex;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+
+        .sticky-cta-links a {
+            flex: 1;
+        }
+
         .sticky-cta a {
             flex-shrink: 0;
             display: inline-flex;
@@ -892,12 +938,13 @@
             </article>
         </section>
 
-        <section class="section priority-strip" id="beta">
+        <section class="section priority-strip" id="disponibile">
             <article class="panel priority-card">
-                <h2>Beta testing aperto: scarica l'app da Google Play e aiutaci a migliorarla.</h2>
+                <h2>ApprofittOffro è disponibile gratis su iPhone e Android.</h2>
                 <div class="priority-row">
-                    <a class="priority-link" href="{{ play_store_url or 'https://play.google.com/store/apps/details?id=com.mellutecno.approfittoffro' }}" rel="noopener noreferrer" target="_blank">Scarica la beta da Google Play</a>
-                    <span class="priority-hint">Il test e aperto: prova l'app e usa la linguetta Segnala bug per mandarci problemi, screenshot e suggerimenti.</span>
+                    <a class="priority-link" href="{{ url_app_store }}" rel="noopener noreferrer" target="_blank">Scarica da App Store (iPhone)</a>
+                    <a class="priority-link" href="{{ url_play }}" rel="noopener noreferrer" target="_blank">Scarica da Google Play (Android)</a>
+                    <span class="priority-hint">Disponibile in Italia, per maggiorenni. Dentro l'app trovi la linguetta Segnala bug per mandarci problemi, screenshot e suggerimenti.</span>
                 </div>
             </article>
         </section>
@@ -917,7 +964,7 @@
                 <div class="mini-label">Novita subito visibili</div>
                 <h2>Cosa e cambiato davvero nelle ultime release.</h2>
                 <p>
-                    Prima il logo, poi la cronologia delle novita reali: qui trovi gli aggiornamenti che stanno rendendo l'app piu chiara, moderata e pronta per la produzione.
+                    Qui trovi gli aggiornamenti che hanno reso l'app più chiara e più sicura. Dal 19 novembre 2026 ApprofittOffro è su App Store e Google Play.
                 </p>
                 <div class="timeline-note">
                     <strong>In evidenza ora</strong>
@@ -1032,7 +1079,8 @@
 
                 <div class="hero-cta-stack">
                     <div class="hero-actions">
-                        <a href="{{ play_store_url or 'https://play.google.com/store/apps/details?id=com.mellutecno.approfittoffro' }}" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Scarica da Google Play</a>
+                        <a href="{{ url_app_store }}" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Scarica da App Store</a>
+                        <a href="{{ url_play }}" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Scarica da Google Play</a>
                     </div>
                 </div>
 
@@ -1170,7 +1218,7 @@
                 </ul>
 
                 <div class="map-callout">
-                    Oggi dentro l'app puoi gia unire socialita, luogo e reputazione in una sola esperienza. La landing deve raccontare questo in modo chiaro e leggero.
+                    Oggi dentro l'app puoi già unire socialità, luogo e reputazione in una sola esperienza.
                 </div>
             </article>
         </section>
@@ -1180,12 +1228,12 @@
                 <div class="mini-label">Disponibile ora</div>
                 <h2>Scarica l'app e dicci se questa atmosfera si sente davvero.</h2>
                 <p>
-                    La versione Android e pronta per crescere sullo store. Se la provi, raccontaci cosa funziona, cosa manca e che impressione ti lascia la community quando inizi a usarla sul serio.
+                    ApprofittOffro è disponibile gratis su App Store per iPhone e su Google Play per Android. Se la provi, raccontaci cosa funziona, cosa manca e che impressione ti lascia la community quando inizi a usarla sul serio.
                 </p>
 
                 <div class="hero-actions" style="margin-top: 20px;">
-                    <a href="{{ play_store_url or 'https://play.google.com/store/apps/details?id=com.mellutecno.approfittoffro' }}" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Scarica la beta da Google Play</a>
-                    <a href="#beta" class="btn btn-secondary">Come partecipare al test</a>
+                    <a href="{{ url_app_store }}" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Scarica da App Store</a>
+                    <a href="{{ url_play }}" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Scarica da Google Play</a>
                 </div>
             </article>
 
@@ -1225,12 +1273,15 @@
         <p class="footnote">ApprofittOffro: occasioni vere, tavoli veri, persone vere.</p>
     </main>
 
-    <div class="sticky-cta" role="region" aria-label="Beta testing aperto">
+    <div class="sticky-cta" role="region" aria-label="Scarica l'app">
         <div class="sticky-cta-inner">
             <div class="sticky-cta-copy">
-                <strong>Beta aperta:</strong> scarica l'app da Google Play e inviaci le segnalazioni bug direttamente dall'app.
+                <strong>Gratis su iPhone e Android:</strong> scarica ApprofittOffro.
             </div>
-            <a href="{{ play_store_url or 'https://play.google.com/store/apps/details?id=com.mellutecno.approfittoffro' }}" rel="noopener noreferrer" target="_blank">Scarica beta</a>
+            <div class="sticky-cta-links">
+                <a href="{{ url_app_store }}" rel="noopener noreferrer" target="_blank">App Store</a>
+                <a href="{{ url_play }}" rel="noopener noreferrer" target="_blank">Google Play</a>
+            </div>
         </div>
     </div>
 </body>
