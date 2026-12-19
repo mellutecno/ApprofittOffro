@@ -131,7 +131,10 @@
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
             margin: 0;
-            background: var(--notte);
+            background:
+                radial-gradient(700px 480px at 85% 300px, rgba(255, 106, 43, 0.11), transparent 70%) no-repeat,
+                radial-gradient(560px 420px at 0% 620px, rgba(255, 77, 141, 0.07), transparent 70%) no-repeat,
+                var(--notte);
             color: var(--panna);
             font: 400 1.0625rem/1.6 var(--font-testo);
             -webkit-font-smoothing: antialiased;
@@ -207,9 +210,6 @@
         .hero {
             overflow-x: clip;
             padding: clamp(24px, 5vw, 56px) 0 clamp(56px, 8vw, 104px);
-            background:
-                radial-gradient(620px 440px at 80% 42%, rgba(255, 106, 43, 0.12), transparent 70%),
-                radial-gradient(480px 340px at 6% 96%, rgba(255, 77, 141, 0.08), transparent 70%);
         }
         .hero-griglia { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
         .etichetta {
@@ -553,10 +553,11 @@
         </section>
 
         <section class="sezione sezione-app" id="app" aria-labelledby="titolo-app">
-            <div class="contenitore intestazione">
-                <p class="occhiello">L'app</p>
-                <h2 id="titolo-app">Dentro l'app.</h2>
-                <p>Gli eventi vicini, chi li offre, la community, la chat e il tuo profilo.</p>
+            <div class="contenitore">
+                <div class="intestazione">
+                    <h2 id="titolo-app">Dentro l'app.</h2>
+                    <p>Gli eventi vicini, chi li offre, la community, la chat e il tuo profilo.</p>
+                </div>
             </div>
             <ul class="schermate" aria-label="Schermate dell'app" tabindex="0">
                 {%- for file, titolo, didascalia, descrizione in schermate %}
